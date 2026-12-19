@@ -25,7 +25,7 @@ const PAGE_URL = buildCanonicalUrl("/press");
 export const Route = createFileRoute("/press")({
 	head: () => {
 		const baseSeo = buildSeoTags({
-			title: "PRESS | ETHAN NG",
+			title: "Press | Ethan Ng",
 			description: DESCRIPTION,
 			path: "/press",
 		});

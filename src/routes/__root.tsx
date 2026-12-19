@@ -38,7 +38,7 @@ export const Route = createRootRoute({
 				},
 				{
 					name: "theme-color",
-					content: "#1a1a1a",
+					content: "#121212",
 				},
 				{
 					name: "apple-mobile-web-app-status-bar-style",
@@ -94,7 +94,7 @@ function RootComponent() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="en" style={{ backgroundColor: '#1a1a1a' }}>
+		<html lang="en" style={{ backgroundColor: '#121212' }}>
 			<head>
 				<HeadContent />
 				<SpeedInsights />
@@ -102,7 +102,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<link
 					rel="preload"
 					as="font"
-					href="/fonts/RubikGlitch-Regular.woff2"
+					href="/fonts/ABCArizonaFlare-Regular.woff2"
 					type="font/woff2"
 					crossOrigin="anonymous"
 				/>
@@ -113,15 +113,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 					fetchPriority="high"
 					type="image/avif"
 				/>
-				<link
-					rel="preload"
-					as="image"
-					href="/grain.avif"
-					fetchPriority="high"
-					type="image/avif"
-				/>
 			</head>
-			<body style={{ backgroundColor: '#1a1a1a' }}>
+			<body style={{ backgroundColor: '#121212' }}>
 				{children}
 				<LoadingScreen />
 				{process.env.NODE_ENV === "development" && (

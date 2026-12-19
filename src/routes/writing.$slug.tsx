@@ -51,7 +51,7 @@ export const Route = createFileRoute("/writing/$slug")({
 	},
 	head: ({ loaderData }) => {
 		return buildSeoTags({
-			title: `${loaderData?.post?.title || "WRITING"} | ETHAN NG`,
+			title: `${loaderData?.post?.title || "Writing"} | Ethan Ng`,
 			description: loaderData?.post?.excerpt || "Blog post",
 			path: `/writing/${loaderData?.post?.slug || ""}`,
 			imagePath: loaderData?.post?.ogImage,
@@ -99,7 +99,7 @@ function BlogPost() {
 			<article className="space-y-6 max-w-5xl mx-auto md:mt-8">
 				<Link
 					to="/writing"
-					className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors no-underline font-mono"
+					className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors no-underline font-serif"
 				>
 					<ArrowLeft className="w-4 h-4" />
 					back to writing

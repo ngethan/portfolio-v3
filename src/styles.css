@@ -2,15 +2,12 @@
 
 @import "./styles/font-faces.css";
 @import "./styles/font-utilities.css";
-@import "@fontsource-variable/playfair-display";
 
 @source "../node_modules/streamdown/dist/index.js";
 
 body {
 	@apply m-0;
-	font-family: "Neue Montreal", -apple-system, BlinkMacSystemFont, "Segoe UI",
-		"Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
-		"Helvetica Neue", sans-serif;
+	font-family: "ABC Arizona Flare", Georgia, "Times New Roman", Times, serif;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	letter-spacing: var(--tracking-normal);
@@ -29,11 +26,6 @@ main a:not(.no-underline) {
 	text-underline-offset: 3px;
 }
 
-main a:not(.no-underline):hover {
-	@apply text-foreground;
-	text-decoration-color: oklch(0.55 0.008 286);
-}
-
 main a.no-underline {
 	@apply transition-none;
 	text-decoration: none !important;
@@ -47,13 +39,60 @@ main a.no-underline .link-text {
 	@apply transition-none;
 }
 
-main a.no-underline:hover .link-text {
-	@apply text-foreground;
-	text-decoration-color: oklch(0.55 0.008 286);
+/* Hover: a sheen sweeps left to right along the underline and leaves it
+   brighter. The underline is a 1px slice of a wide gradient (dim on the right,
+   bright on the left, a highlight between) that slides on hover. Icon- and
+   image-only links keep the plain text-decoration above. */
+main :is(p, li) a:not(.no-underline):not(:has(svg, img)),
+main a.no-underline .link-text {
+	text-decoration: none;
+	padding-bottom: 2px;
+	background: linear-gradient(
+			90deg,
+			#c3c8d2 0%,
+			#f2f4f3 12%,
+			var(--accent-tint) 33%,
+			var(--accent-tint) 44%,
+			#ffffff 50%,
+			#8f96a6 56%,
+			#5d5d61 64%,
+			#5d5d61 100%
+		)
+		no-repeat 100% 100% / 300% 1px;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	transition: background-position 0.7s cubic-bezier(0.4, 0, 0.2, 1), color 0.25s;
+}
+
+main
+	:is(p, li)
+	a:not(.no-underline):not(:has(svg, img)):is(:hover, :focus-visible),
+main a.no-underline:is(:hover, :focus-visible) .link-text {
+	color: var(--foreground);
+	background-position: 0 100%;
+}
+
+/* Caption links under the gallery pictures: always a solid white underline,
+   no sheen. The gallery sits inside <main> on mobile and outside it on desktop,
+   so the class is doubled to outrank the main link rules above. */
+a.plain-link.plain-link {
+	color: #fff;
+	text-decoration: underline;
+	text-decoration-color: currentColor;
+	text-underline-offset: 3px;
+	padding-bottom: 0;
+	background: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	main a,
+	main a .link-text {
+		transition: none !important;
+	}
 }
 
 :root {
-	--background: oklch(0.2476 0 0);
+	--background: #121212;
 	--foreground: oklch(0.9851 0 0);
 	--card: oklch(0.209 0 0);
 	--card-foreground: oklch(0.9851 0 0);
@@ -87,8 +126,11 @@ main a.no-underline:hover .link-text {
 	--sidebar-accent-foreground: oklch(0.9851 0 0);
 	--sidebar-border: oklch(0.2739 0.0055 286.0326);
 	--sidebar-ring: oklch(0.7193 0.1317 39.95);
-	--font-sans: Geist;
-	--font-serif: "Playfair Display Variable", serif;
+	--accent-tint: #394be3;
+	--font-sans: "ABC Diatype", sans-serif;
+	/* Diatype sets loose by default; pull it in slightly. */
+	--tracking-normal: -0.01em;
+	--font-serif: "ABC Arizona Flare", serif;
 	--font-mono: "GT Pressura Mono", Geist Mono;
 	--radius: 0.5rem;
 	--shadow-2xs: 0px 4px 12px -2px hsl(0 0% 0% / 0.1);
@@ -182,8 +224,13 @@ main a.no-underline:hover .link-text {
 		position: relative;
 	}
 	::selection {
-		background-color: oklch(0.7193 0.1317 39.95 / 0.4);
-		color: var(--primary-foreground);
+		background-color: var(--accent-tint);
+		color: var(--foreground);
+	}
+	/* Selected images get the tint laid over them, which reads darker than
+	   the text highlight; leave them untinted. */
+	img::selection {
+		background-color: transparent;
 	}
 
 	/* Hide scrollbar */

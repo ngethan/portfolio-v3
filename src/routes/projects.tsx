@@ -9,7 +9,7 @@ const DESCRIPTION =
 export const Route = createFileRoute("/projects")({
 	head: () =>
 		buildSeoTags({
-			title: "PROJECTS | ETHAN NG",
+			title: "Projects | Ethan Ng",
 			description: DESCRIPTION,
 			path: "/projects",
 		}),
@@ -88,7 +88,7 @@ const projects = [
 function Projects() {
 	return (
 		<Layout activeSection="projects">
-			<div className="space-y-6 font-mono">
+			<div className="space-y-6 font-serif">
 				{projects.map((project) => (
 					<div key={project.name} className="space-y-1">
 						<div className="flex items-center gap-2">

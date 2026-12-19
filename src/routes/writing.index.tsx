@@ -38,7 +38,7 @@ interface BlogPost {
 export const Route = createFileRoute("/writing/")({
 	head: () =>
 		buildSeoTags({
-			title: "WRITING | ETHAN NG",
+			title: "Writing | Ethan Ng",
 			description: DESCRIPTION,
 			path: "/writing",
 		}),
@@ -160,7 +160,7 @@ const PostPanel = memo(function PostPanel({
 }: { post: BlogPost; visible: boolean }) {
 	return (
 		<div
-			className={`space-y-4 font-mono ${visible ? "" : "hidden"}`}
+			className={`space-y-4 font-serif ${visible ? "" : "hidden"}`}
 			aria-hidden={!visible}
 		>
 			<div className="flex items-start justify-between gap-4">
@@ -212,7 +212,7 @@ function BlogIndex() {
 	const activePost = posts.find((p) => p.slug === activeSlug) ?? posts[0];
 
 	const listContent = (
-		<div className="space-y-6 font-mono">
+		<div className="space-y-6 font-serif">
 			<p
 				className="text-muted-foreground text-sm"
 				style={{ lineHeight: "1.5em" }}

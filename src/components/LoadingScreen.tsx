@@ -17,13 +17,12 @@ export function LoadingScreen() {
 		};
 
 		const fontPromise = document.fonts
-			? document.fonts.load('1em "Rubik Glitch"').catch(() => undefined)
+			? document.fonts.load('1em "ABC Arizona Flare"').catch(() => undefined)
 			: Promise.resolve();
 
 		const ready = Promise.all([
 			fontPromise,
 			decodeImage("/shadow.avif"),
-			decodeImage("/grain.avif"),
 		]);
 
 		const timeout = new Promise((resolve) => setTimeout(resolve, MAX_WAIT_MS));
@@ -51,7 +50,7 @@ export function LoadingScreen() {
 			style={{
 				position: "fixed",
 				inset: 0,
-				backgroundColor: "#1a1a1a",
+				backgroundColor: "#121212",
 				zIndex: 9999,
 				opacity: hidden ? 0 : 1,
 				transition: `opacity ${FADE_MS}ms ease-out`,

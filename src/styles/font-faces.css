@@ -1,66 +1,75 @@
-/* Neue Montreal Font Family */
+/* ABC Diatype */
 @font-face {
-	font-family: "Neue Montreal";
+	font-family: "ABC Diatype";
 	font-style: normal;
 	font-weight: 300;
 	font-display: swap;
-	src: url("/fonts/NeueMontreal-Light.woff2") format("woff2");
+	src: url("/fonts/ABCDiatype-Light.woff2") format("woff2");
 }
 
 @font-face {
-	font-family: "Neue Montreal";
-	font-style: italic;
-	font-weight: 300;
-	font-display: swap;
-	src: url("/fonts/NeueMontreal-LightItalic.woff2") format("woff2");
-}
-
-@font-face {
-	font-family: "Neue Montreal";
+	font-family: "ABC Diatype";
 	font-style: normal;
 	font-weight: 400;
 	font-display: swap;
-	src: url("/fonts/NeueMontreal-Regular.woff2") format("woff2");
+	src: url("/fonts/ABCDiatype-Regular.woff2") format("woff2");
 }
 
 @font-face {
-	font-family: "Neue Montreal";
+	font-family: "ABC Diatype";
 	font-style: italic;
 	font-weight: 400;
 	font-display: swap;
-	src: url("/fonts/NeueMontreal-Italic.woff2") format("woff2");
+	src: url("/fonts/ABCDiatype-RegularItalic.woff2") format("woff2");
 }
 
 @font-face {
-	font-family: "Neue Montreal";
+	font-family: "ABC Diatype";
 	font-style: normal;
 	font-weight: 500;
 	font-display: swap;
-	src: url("/fonts/NeueMontreal-Medium.woff2") format("woff2");
+	src: url("/fonts/ABCDiatype-Medium.woff2") format("woff2");
 }
 
+/* Cut from the variable font at wght 570: a touch heavier than Medium. */
 @font-face {
-	font-family: "Neue Montreal";
-	font-style: italic;
-	font-weight: 500;
+	font-family: "ABC Diatype";
+	font-style: normal;
+	font-weight: 600;
 	font-display: swap;
-	src: url("/fonts/NeueMontreal-MediumItalic.woff2") format("woff2");
+	src: url("/fonts/ABCDiatype-570.woff2") format("woff2");
 }
 
 @font-face {
-	font-family: "Neue Montreal";
+	font-family: "ABC Diatype";
 	font-style: normal;
 	font-weight: 700;
 	font-display: swap;
-	src: url("/fonts/NeueMontreal-Bold.woff2") format("woff2");
+	src: url("/fonts/ABCDiatype-Bold.woff2") format("woff2");
 }
 
 @font-face {
-	font-family: "Neue Montreal";
+	font-family: "ABC Arizona Flare";
 	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("/fonts/ABCArizonaFlare-RegularItalic.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "ABC Arizona Flare";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("/fonts/ABCArizonaFlare-Medium.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "ABC Arizona Flare";
+	font-style: normal;
 	font-weight: 700;
 	font-display: swap;
-	src: url("/fonts/NeueMontreal-BoldItalic.woff2") format("woff2");
+	src: url("/fonts/ABCArizonaFlare-Bold.woff2") format("woff2");
 }
 
 /* Geist Mono Font Family (Variable Font) */
@@ -73,16 +82,15 @@
 		format("woff2");
 }
 
-/* Rubik Glitch — decorative title font. Use `block` so titles render as
-   invisible text until the woff2 is ready rather than ever flashing the
-   browser's `cursive` fallback. Preloaded in __root.tsx so the invisible
-   phase is imperceptible on any real connection. */
+/* ABC Arizona Flare — serif title font. `block` so titles stay invisible
+   until the woff2 is ready instead of flashing the fallback serif.
+   Preloaded in __root.tsx. */
 @font-face {
-	font-family: "Rubik Glitch";
+	font-family: "ABC Arizona Flare";
 	font-style: normal;
 	font-weight: 400;
 	font-display: block;
-	src: url("/fonts/RubikGlitch-Regular.woff2") format("woff2");
+	src: url("/fonts/ABCArizonaFlare-Regular.woff2") format("woff2");
 }
 
 /* GT Pressura Mono */

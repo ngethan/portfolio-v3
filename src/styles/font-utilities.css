@@ -1,8 +1,12 @@
 @layer utilities {
 	.font-sans {
-		font-family: "Neue Montreal", -apple-system, BlinkMacSystemFont, "Segoe UI",
+		font-family: "ABC Diatype", -apple-system, BlinkMacSystemFont, "Segoe UI",
 			"Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
 			"Helvetica Neue", sans-serif;
+		/* Sans is the accent face here: one weight (the 570 cut), set a little
+		   open to offset the body's tighter tracking. */
+		font-weight: 600;
+		letter-spacing: 0.015em;
 	}
 
 	.font-mono {
@@ -11,34 +15,13 @@
 	}
 
 	.font-display {
-		font-family: "Neue Montreal", -apple-system, BlinkMacSystemFont, "Segoe UI",
+		font-family: "ABC Diatype", -apple-system, BlinkMacSystemFont, "Segoe UI",
 			"Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
 			"Helvetica Neue", sans-serif;
 	}
 
 	.font-serif {
-		font-family: "Playfair Display Variable", Georgia, "Times New Roman", Times, serif;
-	}
-
-	/* Neue Montreal specific weight classes */
-	.font-montreal-light {
-		font-family: "Neue Montreal", sans-serif;
-		font-weight: 300;
-	}
-
-	.font-montreal-regular {
-		font-family: "Neue Montreal", sans-serif;
-		font-weight: 400;
-	}
-
-	.font-montreal-medium {
-		font-family: "Neue Montreal", sans-serif;
-		font-weight: 500;
-	}
-
-	.font-montreal-bold {
-		font-family: "Neue Montreal", sans-serif;
-		font-weight: 700;
+		font-family: "ABC Arizona Flare", Georgia, "Times New Roman", Times, serif;
 	}
 
 	/* Geist Mono specific weight classes */

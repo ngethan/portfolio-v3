@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import React, { type ReactNode, useEffect, useRef, useState } from "react";
+import React, { type ReactNode, useEffect, useState } from "react";
 import { Toaster } from "sonner";
 import { Shadow } from "./shadow";
 
@@ -24,36 +24,9 @@ const MemoizedShadow = React.memo(({ isMobile }: { isMobile: boolean }) => (
 	<Shadow
 		color="rgba(128, 128, 128, 0.3)"
 		animation={isMobile ? undefined : { scale: 50, speed: 80 }}
-		noise={{ opacity: 1, scale: 1.5 }}
 		sizing="fill"
 	/>
 ));
-
-let hasAnimatedShell = false;
-
-function FadeIn({
-	children,
-	delay = 0,
-	className,
-	skip,
-}: {
-	children: ReactNode;
-	delay?: number;
-	className?: string;
-	skip?: boolean;
-}) {
-	if (skip) return <div className={className}>{children}</div>;
-	return (
-		<motion.div
-			className={className}
-			initial={{ opacity: 0, y: 12 }}
-			animate={{ opacity: 1, y: 0 }}
-			transition={{ duration: 0.2, delay, ease: "easeOut" as const }}
-		>
-			{children}
-		</motion.div>
-	);
-}
 
 const NAV_ITEMS = [
 	{ to: "/", label: "about", section: "about", external: false },
@@ -67,20 +40,28 @@ const NAV_ITEMS = [
 ] as const;
 
 const SOCIALS = [
-	{ href: "https://github.com/ngethan", label: "github", handle: "@ngethan" },
+	{
+		href: "https://github.com/ngethan",
+		label: "gh",
+		icon: "github",
+		handle: "@ngethan",
+	},
 	{
 		href: "https://linkedin.com/in/ethan--ng",
-		label: "linkedin",
+		label: "in",
+		icon: "linkedin",
 		handle: "@ethan--ng",
 	},
 	{
 		href: "https://instagram.com/ethn.ng",
-		label: "instagram",
+		label: "ig",
+		icon: "instagram",
 		handle: "@ethn.ng",
 	},
 	{
 		href: "https://monkeytype.com/profile/ethan.ng",
-		label: "monkeytype",
+		label: "mt",
+		icon: "monkeytype",
 		handle: "@ethan.ng",
 	},
 ];
@@ -100,22 +81,19 @@ function MobileMenu({
 			transition={{ duration: 0.15 }}
 		>
 			<div className="flex items-center justify-between p-4 pb-0">
-				<h1
-					className="text-foreground text-3xl select-none"
-					style={{ fontFamily: "'Rubik Glitch', cursive" }}
-				>
-					ETHAN NG
+				<h1 className="text-foreground text-3xl select-none font-sans">
+					Ethan Ng
 				</h1>
 				<button
 					type="button"
 					onClick={onClose}
-					className="text-muted-foreground hover:text-foreground font-mono text-sm cursor-pointer"
+					className="text-muted-foreground hover:text-foreground font-sans text-sm cursor-pointer"
 				>
 					[esc]
 				</button>
 			</div>
 			<hr className="border-white/20 mt-4" />
-			<nav className="flex flex-col gap-1 px-4 pt-4 font-mono">
+			<nav className="flex flex-col gap-1 px-4 pt-4 font-sans">
 				{MOBILE_NAV_ITEMS.map((item, i) => {
 					const isExternal = item.to.startsWith("mailto:");
 					return (
@@ -151,7 +129,7 @@ function MobileMenu({
 					);
 				})}
 			</nav>
-			<div className="mt-auto px-4 pb-4 font-mono">
+			<div className="mt-auto px-4 pb-4 font-sans">
 				<hr className="border-white/20 mb-4 -mx-4" />
 				<div className="flex flex-wrap gap-4 text-sm">
 					{SOCIALS.map((s, i) => (
@@ -160,11 +138,16 @@ function MobileMenu({
 							href={s.href}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="text-muted-foreground no-underline"
+							className="inline-flex items-center gap-1.5 text-muted-foreground no-underline"
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
 							transition={{ duration: 0.15, delay: 0.3 + i * 0.03 }}
 						>
+							<img
+								src={`/assets/socials/${s.icon}.png`}
+								alt=""
+								className="h-4 w-4 rounded-[4px]"
+							/>
 							{s.label}/<span className="text-foreground">{s.handle}</span>
 						</motion.a>
 					))}
@@ -180,8 +163,6 @@ export function Layout({
 	writingTitle,
 	previewContent,
 }: LayoutProps) {
-	const skipShell = useRef(hasAnimatedShell);
-	hasAnimatedShell = true;
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 	const [isMobile, setIsMobile] = useState(
 		typeof window !== "undefined" ? window.innerWidth < 768 : false,
@@ -202,10 +183,7 @@ export function Layout({
 
 	return (
 		<div className="text-muted-foreground relative min-h-dvh md:h-dvh md:overflow-hidden">
-			<div
-				className="bg-background fixed inset-0 pointer-events-none"
-				style={{ backgroundColor: "#212121" }}
-			>
+			<div className="bg-background fixed inset-0 pointer-events-none">
 				<MemoizedShadow isMobile={isMobile} />
 			</div>
 
@@ -228,31 +206,21 @@ export function Layout({
 						<div className="flex items-center justify-between">
 							{writingTitle ? (
 								<Link to="/" className="no-underline">
-									<h1
-										className="text-foreground text-3xl select-none whitespace-nowrap"
-										style={{ fontFamily: "'Rubik Glitch', cursive" }}
-									>
-										<span className="md:hidden lg:inline">ETHAN NG</span>
+									<h1 className="text-foreground text-3xl select-none whitespace-nowrap font-sans">
+										<span className="md:hidden lg:inline">Ethan Ng</span>
 										<span className="hidden md:inline lg:hidden">EN</span>
 									</h1>
 								</Link>
 							) : (
-								<h1
-									className="text-foreground text-3xl select-none whitespace-nowrap"
-									style={{ fontFamily: "'Rubik Glitch', cursive" }}
-								>
-									<span className="md:hidden lg:inline">ETHAN NG</span>
+								<h1 className="text-foreground text-3xl select-none whitespace-nowrap font-sans">
+									<span className="md:hidden lg:inline">Ethan Ng</span>
 									<span className="hidden md:inline lg:hidden">EN</span>
 								</h1>
 							)}
 							{/* Desktop nav */}
 							<nav className="hidden md:flex items-center gap-2 lg:gap-4 text-sm">
 								{NAV_ITEMS.map((item, i) => (
-									<FadeIn
-										key={item.section}
-										delay={0.1 + i * 0.05}
-										skip={skipShell.current}
-									>
+									<div key={item.section}>
 										<span className="flex items-center gap-2 lg:gap-4">
 											{i > 0 && (
 												<span className="text-muted-foreground">/</span>
@@ -260,7 +228,7 @@ export function Layout({
 											{item.external ? (
 												<a
 													href={item.to}
-													className="font-mono transition-colors duration-300 text-muted-foreground hover:text-foreground flex items-center gap-1 no-underline"
+													className="font-sans transition-colors duration-300 text-muted-foreground hover:text-foreground flex items-center gap-1 no-underline"
 												>
 													{item.label}
 													<ArrowUpRight className="w-3 h-3" />
@@ -268,7 +236,7 @@ export function Layout({
 											) : (
 												<Link
 													to={item.to as "/"}
-													className={`font-mono transition-colors duration-300 ${
+													className={`font-sans transition-colors duration-300 ${
 														activeSection === item.section
 															? "text-foreground"
 															: "text-muted-foreground hover:text-foreground"
@@ -278,14 +246,14 @@ export function Layout({
 												</Link>
 											)}
 										</span>
-									</FadeIn>
+									</div>
 								))}
 							</nav>
 							{/* Mobile menu button */}
 							<button
 								type="button"
 								onClick={() => setMobileMenuOpen(true)}
-								className="md:hidden text-muted-foreground hover:text-foreground font-mono text-sm cursor-pointer"
+								className="md:hidden text-muted-foreground hover:text-foreground font-sans text-sm cursor-pointer"
 							>
 								./menu
 							</button>
@@ -307,68 +275,54 @@ export function Layout({
 						{writingTitle && (
 							<div className="pt-6 mt-8">
 								<hr className="border-white/20 mb-6 -mx-6" />
-								<div className="flex items-center gap-4 text-sm font-mono flex-wrap">
-									{SOCIALS.map((s, i) => (
-										<FadeIn
-											key={s.label}
-											delay={0.5 + i * 0.05}
-											skip={skipShell.current}
-										>
+								<div className="flex items-center justify-between gap-4 text-sm font-sans flex-wrap">
+									{SOCIALS.map((s) => (
+										<div key={s.label}>
 											<a
 												href={s.href}
 												target="_blank"
 												rel="noopener noreferrer"
-												className="text-muted-foreground"
+												className="inline-flex items-center gap-1.5 text-muted-foreground no-underline"
 											>
+												<img
+													src={`/assets/socials/${s.icon}.png`}
+													alt=""
+													className="h-4 w-4 rounded-[4px]"
+												/>
 												{s.label}/
 												<span className="text-foreground">{s.handle}</span>
 											</a>
-										</FadeIn>
+										</div>
 									))}
 								</div>
-								<FadeIn delay={0.75} skip={skipShell.current}>
-									<p
-										className="text-xs text-muted-foreground select-none mt-3"
-										style={{ fontFamily: "'Rubik Glitch', cursive" }}
-									>
-										MADE WITH ❤️ ETHAN NG
-									</p>
-								</FadeIn>
 							</div>
 						)}
 					</main>
 
 					{/* Footer - only sticky for non-blog pages */}
 					{!writingTitle && (
-						<div className="p-6 pt-0">
-							<hr className="border-white/20 mb-6 -mx-6" />
-							<div className="flex items-center gap-4 text-sm font-mono flex-wrap">
-								{SOCIALS.map((s, i) => (
-									<FadeIn
-										key={s.label}
-										delay={0.5 + i * 0.05}
-										skip={skipShell.current}
-									>
+						<div className="px-6 pb-4">
+							<hr className="border-white/20 mb-4 -mx-6" />
+							<div className="flex items-center justify-between gap-4 text-sm font-sans flex-wrap">
+								{SOCIALS.map((s) => (
+									<div key={s.label}>
 										<a
 											href={s.href}
 											target="_blank"
 											rel="noopener noreferrer"
-											className="text-muted-foreground"
+											className="inline-flex items-center gap-1.5 text-muted-foreground no-underline"
 										>
+											<img
+												src={`/assets/socials/${s.icon}.png`}
+												alt=""
+												className="h-4 w-4 rounded-[4px]"
+											/>
 											{s.label}/
 											<span className="text-foreground">{s.handle}</span>
 										</a>
-									</FadeIn>
+									</div>
 								))}
 							</div>
-							<FadeIn delay={0.75} skip={skipShell.current}>
-								<p
-									className="text-xs text-muted-foreground select-none mt-3"
-									style={{ fontFamily: "'Rubik Glitch', cursive" }}
-								>
-									MADE WITH ❤️ ETHAN NG
-								</p>
-							</FadeIn>
 						</div>
 					)}
 				</div>

@@ -1,41 +1,11 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Image } from "@unpic/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { motion } from "motion/react";
-import type { ReactNode } from "react";
 import { useState } from "react";
 import { Layout } from "../components/Layout";
 import { ContributionGrid } from "../components/projects/ContributionGrid";
 import { fetchGitHubData } from "../lib/github";
 import { buildSeoTags, siteConfig } from "../site-config";
-
-function FadeIn({
-	children,
-	delay = 0,
-}: { children: ReactNode; delay?: number }) {
-	return (
-		<motion.div
-			initial={{ opacity: 0, y: 12 }}
-			animate={{ opacity: 1, y: 0 }}
-			transition={{ duration: 0.2, delay, ease: "easeOut" as const }}
-		>
-			{children}
-		</motion.div>
-	);
-}
-
-function BeepBoop({ delay = 0 }: { delay?: number }) {
-	return (
-		<motion.p
-			className="font-mono text-dim text-sm absolute"
-			initial={{ opacity: 1 }}
-			animate={{ opacity: 0 }}
-			transition={{ duration: 0.15, delay, ease: "easeOut" as const }}
-		>
-			beep boop...
-		</motion.p>
-	);
-}
 
 export const Route = createFileRoute("/")({
 	head: () =>
@@ -122,7 +92,7 @@ const PREVIEW_ITEMS: PreviewItem[] = [
 				<a
 					href="https://www.instagram.com/ethn.raw/"
 					target="_blank"
-					className="text-white hover:underline"
+					className="plain-link"
 					rel="noreferrer"
 				>
 					instagram
@@ -145,7 +115,7 @@ const PREVIEW_ITEMS: PreviewItem[] = [
 				<a
 					href="https://chelseacommons.co"
 					target="_blank"
-					className="text-white hover:underline"
+					className="plain-link"
 					rel="noreferrer"
 				>
 					Chelsea Commons
@@ -166,9 +136,8 @@ const PREVIEW_ITEMS: PreviewItem[] = [
 		],
 		description: (
 			<p>
-				I'm allergic to dogs, but that hasn't stopped my family from getting
-				two: Baxter, a Maltese since 2017, and Benji, a teacup poodle picked up
-				during COVID.
+				I'm allergic to dogs, but my family got two anyway. Their names are
+				Baxter and Benji.
 			</p>
 		),
 	},
@@ -234,17 +203,17 @@ function ImageCarousel({ images }: { images: PreviewImage[] }) {
 			</div>
 			<div className="flex items-center justify-between mt-2">
 				<span
-					className="text-xs font-mono"
+					className="text-sm font-sans"
 					style={{ color: "oklch(0.9 0.01 286)", lineHeight: "1.2em" }}
 				>
 					{current.caption}
 				</span>
 				{total > 1 && (
-					<div className="flex items-center gap-2 text-xs text-muted-foreground font-mono flex-shrink-0 ml-4">
+					<div className="flex items-center gap-2 text-xs text-muted-foreground font-serif flex-shrink-0 ml-4">
 						<button
 							type="button"
 							onClick={() => setIndex((i) => (i - 1 + total) % total)}
-							className="hover:text-foreground"
+							className="-m-2 cursor-pointer p-2 hover:text-foreground"
 						>
 							<ChevronLeft className="w-3 h-3" />
 						</button>
@@ -254,7 +223,7 @@ function ImageCarousel({ images }: { images: PreviewImage[] }) {
 						<button
 							type="button"
 							onClick={() => setIndex((i) => (i + 1) % total)}
-							className="hover:text-foreground"
+							className="-m-2 cursor-pointer p-2 hover:text-foreground"
 						>
 							<ChevronRight className="w-3 h-3" />
 						</button>
@@ -267,7 +236,7 @@ function ImageCarousel({ images }: { images: PreviewImage[] }) {
 
 function PreviewCard({ item }: { item: PreviewItem }) {
 	return (
-		<div id={`preview-${item.key}`} className="space-y-3">
+		<div id={`preview-${item.key}`} className="space-y-1">
 			<ImageCarousel images={item.images} />
 			<div
 				className="text-sm text-muted-foreground"
@@ -282,11 +251,8 @@ function PreviewCard({ item }: { item: PreviewItem }) {
 function PreviewGallery() {
 	return (
 		<div className="relative space-y-10">
-			<BeepBoop delay={0.5} />
-			{PREVIEW_ITEMS.map((item, i) => (
-				<FadeIn key={item.key} delay={0.6 + i * 0.1}>
-					<PreviewCard item={item} />
-				</FadeIn>
+			{PREVIEW_ITEMS.map((item) => (
+				<PreviewCard key={item.key} item={item} />
 			))}
 		</div>
 	);
@@ -298,118 +264,110 @@ function App() {
 	return (
 		<Layout activeSection="about" previewContent={<PreviewGallery />}>
 			<div
-				className="relative space-y-10 text-muted-foreground font-mono"
+				className="relative space-y-6 text-lg text-muted-foreground font-serif"
 				style={{ lineHeight: "1.5em" }}
 			>
-				<BeepBoop delay={0.1} />
-				<FadeIn delay={0.15}>
-					<p>
-						Hey, I'm Ethan! I'm an incoming Software Engineering Intern on the
-						international team at{" "}
-						<a
-							href="https://ramp.com"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="whitespace-nowrap no-underline"
-						>
-							<img
-								src="/assets/logos/ramp-logo.png"
-								alt="Ramp"
-								className="inline h-4 w-4 object-contain align-text-bottom"
-							/>{" "}
-							<span className="link-text">Ramp</span>
-						</a>
-						. I'm also an{" "}
-						<a
-							href="https://www.8vc.com/fellowships"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="whitespace-nowrap no-underline"
-						>
-							<img
-								src="/assets/logos/8vc-logo.png"
-								alt="8VC"
-								className="inline h-4 w-4 object-contain align-text-bottom"
-							/>{" "}
-							<span className="link-text">8VC fellow</span>
-						</a>{" "}
-						for Summer 2026. Currently building{" "}
-						<a
-							href="https://chelseacommons.co"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="whitespace-nowrap no-underline"
-						>
-							<img
-								src="/assets/logos/cc-logo.png"
-								alt="Chelsea Commons"
-								className="inline h-4 w-4 object-contain align-text-bottom"
-							/>{" "}
-							<span className="link-text">Chelsea Commons</span>
-						</a>
-						, a community for builders in NY.
-					</p>
-				</FadeIn>
+				<p>
+					Hey, I'm Ethan! Last summer I interned at{" "}
+					<a
+						href="https://ramp.com"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="whitespace-nowrap no-underline"
+					>
+						<img
+							src="/assets/logos/ramp-logo.png"
+							alt="Ramp"
+							className="inline h-[1em] w-[1em] object-contain align-[-0.125em]"
+						/>{" "}
+						<span className="link-text">Ramp</span>
+					</a>
+					, working across the card platform, international, and applied AI
+					teams. I was also an{" "}
+					<a
+						href="https://www.8vc.com/fellowships"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="whitespace-nowrap no-underline"
+					>
+						<img
+							src="/assets/logos/8vc-logo.png"
+							alt="8VC"
+							className="inline h-[1em] w-[1em] object-contain align-[-0.125em]"
+						/>{" "}
+						<span className="link-text">8VC fellow</span>
+					</a>
+					. Currently building{" "}
+					<a
+						href="https://chelseacommons.co"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="whitespace-nowrap no-underline"
+					>
+						<img
+							src="/assets/logos/cc-logo.png"
+							alt="Chelsea Commons"
+							className="inline h-[1em] w-[1em] object-contain align-[-0.125em]"
+						/>{" "}
+						<span className="link-text">Chelsea Commons</span>
+					</a>
+					, a hacker house for the most ambitious NYC and SF builders.
+				</p>
 
-				<FadeIn delay={0.25}>
-					<p>
-						I previously cofounded{" "}
-						<a
-							href="https://connectalum.com"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="whitespace-nowrap no-underline"
-						>
-							<img
-								src="/assets/logos/connectalum-logo.png"
-								alt="Connect"
-								className="inline h-4 w-4 object-contain align-text-bottom"
-							/>{" "}
-							<span className="link-text">Connect</span>
-						</a>
-						, an EdTech company serving 10,000+ students across multiple school
-						districts and universities.
-					</p>
-				</FadeIn>
+				<p>
+					I previously cofounded{" "}
+					<a
+						href="https://connectalum.com"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="whitespace-nowrap no-underline"
+					>
+						<img
+							src="/assets/logos/connectalum-logo.png"
+							alt="Connect"
+							className="inline h-[1em] w-[1em] object-contain align-[-0.125em]"
+						/>{" "}
+						<span className="link-text">Connect</span>
+					</a>
+					, an EdTech company serving 10,000+ students across multiple school
+					districts and universities.
+				</p>
 
-				<FadeIn delay={0.35}>
-					<p>
-						I'm a junior at{" "}
-						<a
-							href="https://washu.edu/"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="whitespace-nowrap no-underline"
-						>
-							<img
-								src="/assets/logos/washu-logo.png"
-								alt="WashU"
-								className="inline h-4 w-4 object-contain align-text-bottom"
-							/>{" "}
-							<span className="link-text">WashU</span>
-						</a>{" "}
-						studying CS and finance. Currently on exchange at{" "}
-						<a
-							href="https://hkust.edu.hk/"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="whitespace-nowrap no-underline"
-						>
-							<img
-								src="/assets/logos/hkust-logo.png"
-								alt="HKUST"
-								className="inline h-4 w-4 object-contain align-text-bottom"
-							/>{" "}
-							<span className="link-text">HKUST</span>
-						</a>
-						. I previously was a Lead Software Engineer at DevSTAC, helped
-						organize HackWashU, worked on the WashU Robotics Rover team, and
-						maybe some more stuff that's not immediately coming to mind.
-					</p>
-				</FadeIn>
+				<p>
+					I'm a senior at{" "}
+					<a
+						href="https://washu.edu/"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="whitespace-nowrap no-underline"
+					>
+						<img
+							src="/assets/logos/washu-logo.png"
+							alt="WashU"
+							className="inline h-[1em] w-[1em] object-contain align-[-0.125em]"
+						/>{" "}
+						<span className="link-text">WashU</span>
+					</a>{" "}
+					studying CS and finance, and previously went on exchange at{" "}
+					<a
+						href="https://hkust.edu.hk/"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="whitespace-nowrap no-underline"
+					>
+						<img
+							src="/assets/logos/hkust-logo.png"
+							alt="HKUST"
+							className="inline h-[1em] w-[1em] object-contain align-[-0.125em]"
+						/>{" "}
+						<span className="link-text">HKUST</span>
+					</a>
+					. I was also a Lead Software Engineer at DevSTAC, helped organize
+					HackWashU, worked on the WashU Robotics Rover team, and maybe some
+					more stuff that's not immediately coming to mind.
+				</p>
 
-				{/* <FadeIn delay={0.55}>
-					<p>
+				{/* <p>
 						Outside of work I{" "}
 						<a
 							href="https://www.instagram.com/ethn.raw/"
@@ -423,39 +381,30 @@ function App() {
 						thinking about multi-agent orchestration, physical intelligence and
 						robotics, the human condition, and what show to watch next
 						(recommendations encouraged 🙏).
-					</p>
-				</FadeIn> */}
+					</p> */}
 
-				<FadeIn delay={0.55}>
-					<p>
-						Outside of work I{" "}
-						<a
-							href="https://www.instagram.com/ethn.raw/"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							shoot 35mm
-						</a>
-						, play Mahjong, tinker with hardware, and play piano. Currently
-						thinking about multi-agent orchestration, physical intelligence and
-						robotics, the human condition, and what show to watch next
-						(recommendations encouraged 🙏).
-					</p>
-				</FadeIn>
+				<p>
+					Outside of work I{" "}
+					<a
+						href="https://www.instagram.com/ethn.raw/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						shoot 35mm
+					</a>
+					, play Mahjong, tinker with hardware, and play piano. Currently
+					thinking about multi-agent orchestration, physical intelligence and
+					robotics, the human condition, and what show to watch next
+					(recommendations encouraged 🙏).
+				</p>
 
-				<FadeIn delay={0.65}>
-					<p>
-						You can reach me at{" "}
-						<a href="mailto:hey@ethans.site">
-							<code>hey@ethans.site</code>
-						</a>
-						. Happy to chat about anything!
-					</p>
-				</FadeIn>
+				<p>
+					You can reach me at{" "}
+					<a href="mailto:hey@ethans.site">hey@ethans.site</a>. Happy to chat
+					about anything!
+				</p>
 
-				{data?.weeks && (
-					<ContributionGrid weeks={data.weeks} baseDelay={0.85} />
-				)}
+				{data?.weeks && <ContributionGrid weeks={data.weeks} baseDelay={0} />}
 			</div>
 		</Layout>
 	);
