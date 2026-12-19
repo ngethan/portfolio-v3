@@ -15,9 +15,13 @@ export interface GitHubData {
 	weeks: ContributionWeek[];
 }
 
+// Personal and work accounts; their calendars are summed day by day.
+const LOGINS = ["ngethan", "EthanNg-sedrus"];
+
 const QUERY = `
 query {
-  user(login: "ngethan") {
+${LOGINS.map(
+	(login, i) => `  u${i}: user(login: "${login}") {
     contributionsCollection {
       contributionCalendar {
         totalContributions
@@ -29,7 +33,8 @@ query {
         }
       }
     }
-  }
+  }`,
+).join("\n")}
 }
 `;
 
@@ -80,17 +85,45 @@ export const fetchGitHubData = createServerFn({ method: "GET" }).handler(
 			const { statusCode, data } = await graphqlRequest(token, QUERY);
 			const json = JSON.parse(data);
 
-			if (statusCode !== 200 || json.errors) {
+			if (statusCode !== 200 || !json.data) {
 				console.error("GitHub API error:", statusCode, json.errors);
 				return null;
 			}
 
-			const calendar =
-				json.data.user.contributionsCollection.contributionCalendar;
+			// A login that fails to resolve comes back null; skip it.
+			const calendars = (
+				Object.values(json.data) as ({
+					contributionsCollection: { contributionCalendar: GitHubData };
+				} | null)[]
+			).flatMap((user) =>
+				user ? [user.contributionsCollection.contributionCalendar] : [],
+			);
+			if (calendars.length === 0) return null;
+
+			const extra = new Map<string, number>();
+			for (const calendar of calendars.slice(1)) {
+				for (const week of calendar.weeks) {
+					for (const day of week.contributionDays) {
+						extra.set(
+							day.date,
+							(extra.get(day.date) ?? 0) + day.contributionCount,
+						);
+					}
+				}
+			}
 
 			return {
-				totalContributions: calendar.totalContributions,
-				weeks: calendar.weeks,
+				totalContributions: calendars.reduce(
+					(sum, calendar) => sum + calendar.totalContributions,
+					0,
+				),
+				weeks: calendars[0].weeks.map((week) => ({
+					contributionDays: week.contributionDays.map((day) => ({
+						date: day.date,
+						contributionCount:
+							day.contributionCount + (extra.get(day.date) ?? 0),
+					})),
+				})),
 			};
 		} catch (error) {
 			console.error("Failed to fetch GitHub data:", error);

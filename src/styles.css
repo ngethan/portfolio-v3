@@ -98,7 +98,7 @@ a.plain-link.plain-link {
 	--card-foreground: oklch(0.9851 0 0);
 	--popover: oklch(0.209 0 0);
 	--popover-foreground: oklch(0.9851 0 0);
-	--primary: oklch(0.7193 0.1317 39.95);
+	--primary: oklch(0.72 0.14 270.23);
 	--primary-foreground: oklch(1.0 0 0);
 	--secondary: oklch(0.3086 0 0);
 	--secondary-foreground: oklch(0.9851 0 0);
@@ -112,20 +112,20 @@ a.plain-link.plain-link {
 	--destructive-foreground: oklch(1.0 0 0);
 	--border: oklch(0.2739 0.0055 286.0326);
 	--input: oklch(0.2739 0.0055 286.0326);
-	--ring: oklch(0.7193 0.1317 39.95);
-	--chart-1: oklch(0.7193 0.1317 39.95);
+	--ring: oklch(0.72 0.14 270.23);
+	--chart-1: oklch(0.72 0.14 270.23);
 	--chart-2: oklch(0.5461 0.2152 262.8809);
 	--chart-3: oklch(0.6231 0.188 259.8145);
 	--chart-4: oklch(0.7137 0.1434 254.624);
 	--chart-5: oklch(0.8091 0.0956 251.8128);
 	--sidebar: oklch(0.1776 0 0);
 	--sidebar-foreground: oklch(0.9851 0 0);
-	--sidebar-primary: oklch(0.7193 0.1317 39.95);
+	--sidebar-primary: oklch(0.72 0.14 270.23);
 	--sidebar-primary-foreground: oklch(1.0 0 0);
 	--sidebar-accent: oklch(0.3611 0 0);
 	--sidebar-accent-foreground: oklch(0.9851 0 0);
 	--sidebar-border: oklch(0.2739 0.0055 286.0326);
-	--sidebar-ring: oklch(0.7193 0.1317 39.95);
+	--sidebar-ring: oklch(0.72 0.14 270.23);
 	--accent-tint: #394be3;
 	--font-sans: "ABC Diatype", sans-serif;
 	/* Diatype sets loose by default; pull it in slightly. */
